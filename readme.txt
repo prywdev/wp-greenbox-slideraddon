@@ -14,8 +14,8 @@ Parámetros disponibles:
  - campaign_id: ID de la campaña (obligatorio)
  - limit: cantidad máxima de banners a mostrar (opcional, por defecto 10)
  - delay: tiempo de transición en milisegundos entre banners (opcional, por defecto 10000)
- - width: ancho máximo del slider (opcional, por defecto 728)
- - height: alto máximo del slider (opcional, por defecto 90)
+ - width: ancho máximo del slider en px (opcional, por defecto sin límite)
+ - height: alto máximo de cada banner en px (opcional, por defecto sin límite)
 
 Requisitos:
 - El plugin Green Box debe estar activo y tener campañas con banners activos.

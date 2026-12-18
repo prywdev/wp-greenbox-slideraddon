@@ -42,7 +42,7 @@ Inserta el shortcode en cualquier página, entrada o widget de texto:
 Ejemplo con todos los parámetros:
 
 ```text
-[green_box_slider campaign_id="1" limit="5" delay="7000"]
+[green_box_slider campaign_id="1" limit="5" delay="7000" width="728" height="90"]
 ```
 
 ### Parámetros
@@ -52,8 +52,8 @@ Ejemplo con todos los parámetros:
 | `campaign_id` | Sí          | —           | ID de la campaña de Green Box.                      |
 | `limit`       | No          | `10`        | Cantidad máxima de banners a mostrar.               |
 | `delay`       | No          | `10000`     | Tiempo entre banners, en milisegundos.              |
-| `width`       | No          | `728`       | Ancho máximo del slider (px).                       |
-| `height`      | No          | `90`        | Alto máximo del slider (px).                        |
+| `width`       | No          | sin límite  | Ancho máximo del slider (px).                       |
+| `height`      | No          | sin límite  | Alto máximo de cada banner (px).                    |
 
 El `campaign_id` lo encuentras en el panel de Green Box, en la lista de campañas.
 

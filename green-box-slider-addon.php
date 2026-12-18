@@ -2,7 +2,7 @@
 /*
 Plugin Name: Green Box Slider Addon
 Description: Añade un slider/carrusel de banners al plugin Green Box.
-Version: 1.1
+Version: 1.2
 Author: Tribeca Web Studio
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -45,8 +45,8 @@ class GreenBoxSliderAddon
 
         $campaign_id = intval($atts['campaign_id']);
         $limit = intval($atts['limit']);
-        $width = ($atts['width'] !== '') ? intval($atts['width']) : 728;
-        $height = ($atts['height'] !== '') ? intval($atts['height']) : 90;
+        $width = intval($atts['width']);   // 0 = sin límite de ancho
+        $height = intval($atts['height']); // 0 = sin límite de alto
         $delay = intval($atts['delay']);
 
         if (!$campaign_id) return '<div>No campaign_id provided.</div>';
@@ -57,6 +57,10 @@ class GreenBoxSliderAddon
             $limit
         ));
         if (!$banners) return '<div>No banners found.</div>';
+
+        $slider_style = $width > 0 ? 'max-width: ' . $width . 'px;' : '';
+        $slide_style = $height > 0 ? 'max-height: ' . $height . 'px; overflow: hidden;' : '';
+        $img_style = $height > 0 ? 'max-height: ' . $height . 'px;' : '';
 
         ob_start();
 ?>
@@ -86,20 +90,18 @@ class GreenBoxSliderAddon
                 max-height: 100%;
             }
         </style>
-        <div class="swiper green-box-slider-addon" data-delay="<?php echo esc_attr($delay); ?>">
+        <div class="swiper green-box-slider-addon" data-delay="<?php echo esc_attr($delay); ?>"<?php if ($slider_style) echo ' style="' . esc_attr($slider_style) . '"'; ?>>
             <div class="swiper-wrapper">
                 <?php foreach ($banners as $banner): ?>
-                    <div class="swiper-slide">
+                    <div class="swiper-slide"<?php if ($slide_style) echo ' style="' . esc_attr($slide_style) . '"'; ?>>
                         <?php
                         $source_options = json_decode($banner->source_options, true);
                         $ad_url = !empty($source_options['url']) ? esc_url($source_options['url']) : '#';
                         if ($banner->source == 'file' && !empty($source_options['file-filename'])) {
                             $img_url = content_url('uploads/green-box/' . $source_options['file-filename']);
-                            echo '<a href="' . $ad_url . '" target="_blank" rel="noopener"><img src="' . esc_url($img_url) . '" alt="' . esc_attr($banner->title) . '"></a>';
+                            echo '<a href="' . $ad_url . '" target="_blank" rel="noopener"><img src="' . esc_url($img_url) . '" alt="' . esc_attr($banner->title) . '"' . ($img_style ? ' style="' . esc_attr($img_style) . '"' : '') . '></a>';
                         } elseif ($banner->source == 'html' && !empty($source_options['html'])) {
                             echo '<a href="' . $ad_url . '" target="_blank" rel="noopener">' . $source_options['html'] . '</a>';
-                            // ...
-                            echo '<a href="' . $ad_url . '" target="_blank" rel="noopener">' . esc_html($banner->title) . '</a>';
                         }
                         ?>
                     </div>
